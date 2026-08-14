@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>roadman — agent skill</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: #f6f4ee; color: #16160f; font-family: "Space Grotesk", Helvetica, Arial, sans-serif; }
+  * { box-sizing: border-box; }
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: #16160f; text-decoration: underline; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid #16160f; outline-offset: 3px; }
+  ::selection { background: #cbf72a; color: #16160f; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  .copy-btn { transition: background 160ms ease, color 160ms ease; }
+  .copy-btn:hover { background: #cbf72a !important; color: #16160f !important; }
+</style>
+</head>
+<body>
+
+<div style="min-height: 100vh; background: #f6f4ee; color: #16160f;">
+
+  <header style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px clamp(20px, 5vw, 64px); border-bottom: 1px solid rgba(22,22,15,0.12);">
+    <div style="display: flex; align-items: baseline; gap: 10px;">
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; letter-spacing: -0.02em;">roadman</span>
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: rgba(22,22,15,0.45);">v1.0.2</span>
+    </div>
+    <nav style="display: flex; align-items: center; gap: clamp(14px, 3vw, 28px); font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.02em;">
+      <a href="https://github.com/owenbush/roadman" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid rgba(22,22,15,0.2); border-radius: 999px;">GitHub</a>
+    </nav>
+  </header>
+
+  <section style="max-width: 1040px; margin: 0 auto; padding: clamp(64px, 12vh, 140px) clamp(20px, 5vw, 64px) clamp(56px, 9vh, 104px); text-align: center;">
+    <div style="display: inline-flex; align-items: center; gap: 9px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(22,22,15,0.5); border: 1px solid rgba(22,22,15,0.14); border-radius: 999px; padding: 7px 14px;">
+      <span style="width: 6px; height: 6px; border-radius: 50%; background: #cbf72a; box-shadow: 0 0 0 3px rgba(203,247,42,0.28);"></span>
+      Agent skill · MIT · zero deps
+    </div>
+
+    <h1 style="margin: clamp(26px, 5vh, 44px) 0 0; font-size: clamp(58px, 13.5vw, 168px); line-height: 1; letter-spacing: -0.045em; font-weight: 700; text-wrap: balance;"><span style="display: block;">What&rsquo;s good,</span><span style="display: block; margin-top: 0.06em;"><span style="display: inline-block; background: #cbf72a; padding: 0.02em 0.08em 0.06em; line-height: 0.78; vertical-align: baseline;">fam</span>?</span></h1>
+
+    <p style="margin: clamp(26px, 4vh, 40px) auto 0; max-width: 46ch; font-size: clamp(17px, 2.2vw, 21px); line-height: 1.5; color: rgba(22,22,15,0.66);">A drop-in skill that makes your coding agent explain itself like it grew up in South London. Same answers. Same code. Different mouth.</p>
+
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin-top: clamp(30px, 5vh, 46px);">
+      <div style="display: flex; align-items: stretch; background: #16160f; border-radius: 12px; overflow: hidden; font-family: 'JetBrains Mono', monospace; font-size: clamp(12px, 1.5vw, 14px); box-shadow: 0 14px 34px -22px rgba(22,22,15,0.7);">
+        <code style="display: flex; align-items: center; gap: 12px; padding: 15px 8px 15px 20px; color: #f6f4ee; white-space: nowrap;"><span style="color: #cbf72a;">$</span>npx skills add owenbush/roadman</code>
+        <button type="button" id="copy-btn" onclick="copyInstall()" aria-label="Copy install command" class="copy-btn" style="border: 0; border-left: 1px solid rgba(246,244,238,0.14); background: transparent; color: #f6f4ee; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; padding: 0 18px; cursor: pointer;"><span id="copy-label">Copy</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section style="border-top: 1px solid rgba(22,22,15,0.12); border-bottom: 1px solid rgba(22,22,15,0.12); background: rgba(22,22,15,0.02);">
+    <div style="max-width: 1040px; margin: 0 auto; padding: 26px clamp(20px, 5vw, 64px); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 28px; font-family: 'JetBrains Mono', monospace; font-size: clamp(11px, 1.4vw, 12.5px); letter-spacing: 0.03em; color: rgba(22,22,15,0.55); text-align: center;">
+      <span>Trusted by 0 enterprise teams</span>
+      <span style="opacity: 0.35;">/</span>
+      <span>1 guy called Owen</span>
+      <span style="opacity: 0.35;">/</span>
+      <span>Compatible with 18+ agents that will now say wagwan</span>
+    </div>
+  </section>
+
+  <section id="demo" style="max-width: 1040px; margin: 0 auto; padding: clamp(64px, 11vh, 120px) clamp(20px, 5vw, 64px) 0;">
+    <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 28px;">
+      <h2 style="margin: 0; font-size: clamp(26px, 4vw, 40px); letter-spacing: -0.03em; font-weight: 700;">The code stays correct.</h2>
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(22,22,15,0.45);">Live session</span>
+    </div>
+
+    <div style="background: #16160f; border-radius: 16px; overflow: hidden; box-shadow: 0 40px 80px -50px rgba(22,22,15,0.75);">
+      <div style="display: flex; align-items: center; gap: 10px; padding: 13px 18px; border-bottom: 1px solid rgba(246,244,238,0.1);">
+        <span style="width: 9px; height: 9px; border-radius: 50%; background: rgba(246,244,238,0.22);"></span>
+        <span style="width: 9px; height: 9px; border-radius: 50%; background: rgba(246,244,238,0.22);"></span>
+        <span style="width: 9px; height: 9px; border-radius: 50%; background: rgba(246,244,238,0.22);"></span>
+        <span style="margin-left: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: rgba(246,244,238,0.4);">~/the-ting — agent</span>
+      </div>
+      <div style="padding: clamp(20px, 3.5vw, 34px); font-family: 'JetBrains Mono', monospace; font-size: clamp(12px, 1.45vw, 14px); line-height: 1.75; color: rgba(246,244,238,0.86); overflow-x: auto;">
+        <p style="margin: 0 0 20px; color: #f6f4ee;"><span style="color: #cbf72a;">$</span> agent &quot;my useEffect fires twice in dev, wagwan with that?&quot;</p>
+        <p style="margin: 0 0 18px;"><span style="color: #cbf72a;">roadman</span> &nbsp;Allow it, that&rsquo;s StrictMode double-invoking on purpose to catch dodgy effects. Not a bug — your cleanup&rsquo;s just long. Tidy it:</p>
+        <pre style="margin: 0 0 18px; padding: 18px 20px; background: rgba(246,244,238,0.05); border-left: 2px solid #cbf72a; border-radius: 0 8px 8px 0; overflow-x: auto; font: inherit; color: rgba(246,244,238,0.92);">useEffect(() =&gt; {
+  const ctrl = new AbortController();
+  fetch(&quot;/api/orders&quot;, { signal: ctrl.signal })
+    .then((r) =&gt; r.json())
+    .then(setOrders)
+    .catch((e) =&gt; { if (e.name !== &quot;AbortError&quot;) throw e; });
+  return () =&gt; ctrl.abort();
+}, []);</pre>
+        <p style="margin: 0;"><span style="color: #cbf72a;">roadman</span> &nbsp;Aborts on unmount, fires once when it&rsquo;s on road. Big up. Say no more.</p>
+      </div>
+    </div>
+    <p style="margin: 18px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; letter-spacing: 0.02em; color: rgba(22,22,15,0.45);">Prose changes. Diffs don&rsquo;t. The skill never touches what your agent writes to disk.</p>
+  </section>
+
+
+  <section style="max-width: 1040px; margin: 0 auto; padding: clamp(64px, 11vh, 120px) clamp(20px, 5vw, 64px) 0;">
+    <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 28px;">
+      <h2 style="margin: 0; font-size: clamp(26px, 4vw, 40px); letter-spacing: -0.03em; font-weight: 700;">Real questions. Real answers.</h2>
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(22,22,15,0.45);">Just different energy</span>
+    </div>
+
+    <div style="display: grid; gap: 16px;">
+
+      <div style="background: #16160f; border-radius: 16px; overflow: hidden;">
+        <div style="padding: clamp(20px, 3.5vw, 30px); font-family: 'JetBrains Mono', monospace; font-size: clamp(12px, 1.45vw, 14px); line-height: 1.75; color: rgba(246,244,238,0.86); overflow-x: auto;">
+          <p style="margin: 0 0 16px; color: #f6f4ee;"><span style="color: #cbf72a;">$</span> agent &quot;how do I center this div, I've been at it for 2 hours&quot;</p>
+          <p style="margin: 0 0 14px;"><span style="color: #cbf72a;">roadman</span> &nbsp;Two hours? That&rsquo;s a long ting for something this calm. Allow the margin hacks from 2009, use flexbox like civilised mandem:</p>
+          <pre style="margin: 0 0 14px; padding: 14px 18px; background: rgba(246,244,238,0.05); border-left: 2px solid #cbf72a; border-radius: 0 8px 8px 0; overflow-x: auto; font: inherit; color: rgba(246,244,238,0.92);">.parent {
+  display: grid;
+  place-items: center;
+}</pre>
+          <p style="margin: 0;"><span style="color: #cbf72a;">roadman</span> &nbsp;Two lines. Job done. Go touch grass fam.</p>
+        </div>
+      </div>
+
+      <div style="background: #16160f; border-radius: 16px; overflow: hidden;">
+        <div style="padding: clamp(20px, 3.5vw, 30px); font-family: 'JetBrains Mono', monospace; font-size: clamp(12px, 1.45vw, 14px); line-height: 1.75; color: rgba(246,244,238,0.86); overflow-x: auto;">
+          <p style="margin: 0 0 16px; color: #f6f4ee;"><span style="color: #cbf72a;">$</span> agent &quot;pip install keeps failing with version conflicts&quot;</p>
+          <p style="margin: 0 0 14px;"><span style="color: #cbf72a;">roadman</span> &nbsp;Your dependencies are beefing each other fam, that&rsquo;s wagwan. Check who&rsquo;s chatting the most:</p>
+          <pre style="margin: 0 0 14px; padding: 14px 18px; background: rgba(246,244,238,0.05); border-left: 2px solid #cbf72a; border-radius: 0 8px 8px 0; overflow-x: auto; font: inherit; color: rgba(246,244,238,0.92);">pip install pipdeptree
+pipdeptree --warn fail</pre>
+          <p style="margin: 0;"><span style="color: #cbf72a;">roadman</span> &nbsp;That&rsquo;ll grass up which packages are demanding bare different versions. Pin the dodgy one causing drama and move on with your life. No long ting.</p>
+        </div>
+      </div>
+
+      <div style="background: #16160f; border-radius: 16px; overflow: hidden;">
+        <div style="padding: clamp(20px, 3.5vw, 30px); font-family: 'JetBrains Mono', monospace; font-size: clamp(12px, 1.45vw, 14px); line-height: 1.75; color: rgba(246,244,238,0.86); overflow-x: auto;">
+          <p style="margin: 0 0 16px; color: #f6f4ee;"><span style="color: #cbf72a;">$</span> agent &quot;I ran git rebase and now everything's peak&quot;</p>
+          <p style="margin: 0 0 14px;"><span style="color: #cbf72a;">roadman</span> &nbsp;Easy now. Your commits ain&rsquo;t gone, they&rsquo;re hiding in the reflog like a wasteman after payday:</p>
+          <pre style="margin: 0 0 14px; padding: 14px 18px; background: rgba(246,244,238,0.05); border-left: 2px solid #cbf72a; border-radius: 0 8px 8px 0; overflow-x: auto; font: inherit; color: rgba(246,244,238,0.92);">git reflog
+git reset --hard HEAD@{2}</pre>
+          <p style="margin: 0;"><span style="color: #cbf72a;">roadman</span> &nbsp;That&rsquo;ll yoink your branch back to before the rebase went rogue. Next time use <span style="color: rgba(246,244,238,0.92);">git rebase --abort</span> if the ting&rsquo;s moving mad. Say less.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <section style="max-width: 1040px; margin: 0 auto; padding: clamp(64px, 11vh, 120px) clamp(20px, 5vw, 64px) clamp(56px, 9vh, 96px);">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: clamp(24px, 5vw, 56px); padding: clamp(28px, 4vw, 44px); border: 1px solid rgba(22,22,15,0.16); border-radius: 16px; background: rgba(22,22,15,0.02);">
+      <div>
+        <h2 style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(22,22,15,0.5); font-weight: 500;">Disclaimer</h2>
+        <p style="margin: 0; font-size: clamp(18px, 2.4vw, 23px); line-height: 1.42; letter-spacing: -0.015em;">This is a joke about developer tools, not about London.</p>
+      </div>
+      <div style="display: grid; gap: 14px; font-size: 15px; line-height: 1.6; color: rgba(22,22,15,0.62);">
+        <p style="margin: 0;">Multicultural London English is a real dialect with real grammar, spoken by millions, innit. The slang is borrowed with respect and full credit to the people who built it. The ting getting dissed here is tech being so gassed with itself, and specifically the mad idea that your agent has to chat like a wasteman in a blazer before anyone rates it.</p>
+        <p style="margin: 0;">If mans feelings are hurt, open an issue. No debate, no long ting.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer style="border-top: 1px solid rgba(22,22,15,0.12);">
+    <div style="max-width: 1040px; margin: 0 auto; padding: 26px clamp(20px, 5vw, 64px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; letter-spacing: 0.03em; color: rgba(22,22,15,0.45);">
+      <span>roadman &mdash; MIT licensed. Say no more.</span>
+      <span style="display: flex; gap: 20px;"><a href="https://github.com/owenbush/roadman">Source</a><a href="https://github.com/owenbush/roadman/issues">Issues</a></span>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+var _copyTimeout;
+function copyInstall() {
+  var cmd = "npx skills add owenbush/roadman";
+  var label = document.getElementById("copy-label");
+  function done() {
+    label.textContent = "Copied";
+    clearTimeout(_copyTimeout);
+    _copyTimeout = setTimeout(function() { label.textContent = "Copy"; }, 1800);
+  }
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(cmd).then(done, done);
+  } else {
+    done();
+  }
+}
+</script>
+</body>
+</html>
